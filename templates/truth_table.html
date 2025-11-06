@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ topic }} Truth Table</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>🧮 Truth Table for {{ topic }} Proposition</h1>
+
+    <table>
+      <thead>
+        <tr>
+          {% for v in variables %}
+            <th>{{ v }}</th>
+          {% endfor %}
+          {% for col in sub_columns %}
+            <th>{{ col }}</th>
+          {% endfor %}
+          <th>Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            {% for val in row.inputs %}
+              <td>{{ 'T' if val else 'F' }}</td>
+            {% endfor %}
+            {% for label, val in row.steps %}
+              <td>{{ 'T' if val else 'F' }}</td>
+            {% endfor %}
+            <td>{{ 'T' if row.final else 'F' }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <a href="/" class="back-link">← Back to Home</a>
+  </div>
+</body>
+</html>

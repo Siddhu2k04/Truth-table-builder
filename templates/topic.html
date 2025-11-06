@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ name }} Proposition</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>{{ name }} Proposition</h1>
+    <p><strong>Definition:</strong> {{ definition }}</p>
+    <p><strong>Example:</strong> {{ example }}</p>
+
+    <form action="/generate" method="POST">
+      <input type="hidden" name="topic" value="{{ name }}">
+      <label>How many variables?</label>
+      <input type="number" name="num_vars" min="1" max="3" required>
+      <button type="submit">Generate Truth Table</button>
+    </form>
+
+    <a href="/" class="back-link">← Back to Home</a>
+  </div>
+</body>
+</html>
